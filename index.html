@@ -3,127 +3,308 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>কলমিকা | Bengali Digital Magazine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>কলমিকা — Daily Digital Wall Magazine</title>
 <style>
 * { box-sizing: border-box; }
+:root {
+  --navy: #092b40;
+  --gold: #c68b32;
+  --ivory: #faf6ed;
+  --ink: #202b35;
+}
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: Georgia, "Noto Serif Bengali", serif;
-  background: #f8f6f1;
-  color: #252525;
+  background: #e5e3de;
+  color: var(--ink);
+  font-family: "Noto Serif Bengali", "Nirmala UI", Georgia, serif;
+  line-height: 1.8;
 }
-header {
-  background: #182d35;
+.toolbar {
+  background: var(--navy);
   color: white;
-  text-align: center;
-  padding: 35px 15px;
-}
-header h1 { font-size: 42px; margin: 0; }
-header p { color: #e1c99b; margin-bottom: 0; }
-nav {
-  background: #263f46;
-  text-align: center;
   padding: 14px;
+  text-align: center;
 }
-nav a {
+.toolbar a, .toolbar button {
+  display: inline-block;
+  margin: 4px;
+  padding: 8px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  background: transparent;
   color: white;
+  font: inherit;
   text-decoration: none;
-  margin: 0 12px;
+  cursor: pointer;
 }
-.hero {
+.page {
+  position: relative;
+  max-width: 850px;
+  min-height: 850px;
+  margin: 24px auto;
+  padding: 42px 55px 80px;
+  background: var(--ivory);
+  box-shadow: 0 4px 20px #00000015;
+}
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 12px;
+  color: var(--navy);
+}
+.page-head img {
+  width: 66px;
+  height: auto;
+}
+.page-foot {
+  position: absolute;
+  bottom: 22px;
+  left: 7%;
+  right: 7%;
+  border-top: 1px solid var(--gold);
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--navy);
+}
+h1, h2, h3 { color: var(--navy); }
+h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.4;
+}
+.kicker {
+  color: #92621d;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.cover {
   text-align: center;
-  padding: 55px 20px;
-  background: #eee7d9;
+  background: linear-gradient(160deg, #fffdf7, #e9dfca);
 }
-.hero h2 { font-size: 30px; color: #263f46; }
-.container {
-  max-width: 1000px;
-  margin: 35px auto;
-  padding: 15px;
+.cover-logo {
+  width: min(100%, 440px);
+  height: auto;
 }
-.section-title {
-  border-bottom: 2px solid #b99a65;
-  padding-bottom: 10px;
-  color: #263f46;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-}
-.card {
-  background: white;
+.cover-art {
+  min-height: 230px;
+  margin: 20px 0;
+  background:
+    linear-gradient(135deg, #092b40, #285b6b);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #f6e6c4;
   padding: 24px;
-  border-radius: 8px;
-  box-shadow: 0 3px 12px #00000012;
+  border-bottom: 4px solid var(--gold);
 }
-.card h3 { color: #94713e; }
-footer {
-  background: #182d35;
-  color: white;
+.cover-art h2 { color: #fff8e8; }
+.contents {
+  text-align: left;
+  padding: 12px 20px;
+  background: #ffffff80;
+}
+.contents a {
+  display: block;
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 1px solid #d6c6a7;
+  padding: 5px 0;
+}
+.article {
+  font-size: 20px;
+  margin-top: 35px;
+}
+.poem {
+  white-space: pre-line;
+  line-height: 2.2;
+  font-size: 22px;
+}
+.placeholder {
+  background: #e9e1d2;
+  padding: 35px 20px;
   text-align: center;
-  padding: 25px;
-  margin-top: 50px;
+  color: #705c40;
 }
-footer a { color: #e1c99b; }
+.collage {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.collage div {
+  min-height: 140px;
+  display: grid;
+  place-items: center;
+  background: #eee5d5;
+  border: 1px dashed var(--gold);
+}
+a { color: var(--navy); }
+@media(max-width: 600px) {
+  .page { padding: 24px 20px 70px; margin: 12px 6px; min-height: 650px; }
+  .article { font-size: 18px; }
+  .page-head img { width: 50px; }
+}
+@page { size: A4 portrait; margin: 12mm; }
+@media print {
+  body { background: white; }
+  .toolbar { display: none; }
+  .page {
+    max-width: none;
+    min-height: 260mm;
+    margin: 0;
+    padding: 10mm;
+    box-shadow: none;
+    break-after: page;
+    print-color-adjust: exact;
+  }
+  .page:last-child { break-after: auto; }
+}
 </style>
 </head>
 <body>
-
-<header>
-  <h1>কলমিকা</h1>
-  <p>শব্দে শব্দে সৃষ্টির নতুন ঠিকানা</p>
-  <p>Bengali Digital Magazine</p>
-</header>
-
-<nav>
-  <a href="#home">প্রচ্ছদ</a>
+<nav class="toolbar">
+  <a href="#cover">প্রচ্ছদ</a>
+  <a href="#contents">সূচিপত্র</a>
   <a href="#story">গল্প</a>
-  <a href="#poem">কবিতা</a>
-  <a href="#article">প্রবন্ধ</a>
-  <a href="#contact">যোগাযোগ</a>
+  <a href="#poetry">কবিতা</a>
+  <a href="#articles">প্রবন্ধ</a>
+  <button onclick="window.print()">Print / PDF</button>
 </nav>
+<main id="magazine"></main>
+<script>
+const logo = "Kolmika%20Bengali%20Literary%20Magazine%20Logo.png";
+const issue = "ডেমো সংখ্যা";
+const date = "প্রকাশের তারিখ নির্ধারিত হয়নি";
+const publisher = "খড়দহ রহড়ার মনের কথা";
+const email = "krmk.digital.platform@gmail.com";
 
-<section class="hero" id="home">
-  <h2>কলমিকার সাহিত্য আঙিনায় স্বাগতম</h2>
-  <p>আপনার ভাবনা, আপনার অনুভূতি, আপনার কলমের সৃষ্টি।</p>
-  <p>নতুন লেখা ও সৃজনশীলতার এক মিলনমঞ্চ।</p>
-</section>
+const pages = [
+  {
+    id: "cover",
+    cover: true,
+    html: `
+      <img class="cover-logo" src="${logo}" alt="কলমিকা মূল লোগো">
+      <div class="cover-art">
+        <div>${issue}</div>
+        <h2>সাহিত্য ও সৃজনের আঙিনা</h2>
+        <p>${date}</p>
+      </div>
+      <div class="contents" id="contents">
+        <strong>সূচিপত্র</strong>
+        <a href="#editorial">০২ — সম্পাদকীয়</a>
+        <a href="#story">০৩–০৫ — ছোটগল্প</a>
+        <a href="#poetry">০৬–০৮ — কবিতা</a>
+        <a href="#articles">০৯–১০ — প্রবন্ধ ও অন্যান্য</a>
+        <a href="#back">১১ — শেষ প্রচ্ছদ</a>
+      </div>`
+  },
+  {
+    id: "editorial",
+    section: "সম্পাদকীয়",
+    title: "কলমিকার পথচলা",
+    text: "মানুষের মনের কথা যখন কলমের ভাষায় ধরা পড়ে, তখনই জন্ম নেয় নতুন এক সৃজনের জগৎ। সেই ভাবনাকে সামনে রেখেই কলমিকার পথচলা। এটি আমাদের সকলের লেখা ও অনুভূতি ভাগ করে নেওয়ার একটি ছোট্ট আঙিনা।"
+  },
+  {
+    id: "story",
+    section: "ছোটগল্প",
+    title: "ফিরে দেখা",
+    text: "বিকেলের আলোটা পুরোনো বাড়ির বারান্দায় এসে পড়েছিল। বহুদিন পরে সেই পরিচিত উঠোনে দাঁড়িয়ে অনিরুদ্ধের মনে হলো, সময় যেন এখানে একটু ধীরে চলে।"
+  },
+  {
+    section: "ছোটগল্প · দ্বিতীয় পর্ব",
+    title: "ফিরে দেখা",
+    text: "জানালার পাশে রাখা কাঠের টেবিলটি এখনও আগের মতোই আছে। তার ওপর ধুলো জমেছে, অথচ টেবিলের ড্রয়ারে রাখা চিঠিগুলো যেন অপেক্ষা করছিল কারও ফিরে আসার।"
+  },
+  {
+    section: "ছোটগল্প · শেষ পর্ব",
+    title: "ফিরে দেখা",
+    text: "চিঠিটা ভাঁজ করে রেখে সে উঠোনে নামল। পুরোনো দিনের সবকিছু ফিরে পাওয়া যায় না, কিন্তু কিছু স্মৃতি মানুষকে নতুন করে পথ চিনতে শেখায়।"
+  },
+  {
+    id: "poetry",
+    section: "কবিতা",
+    title: "ভোরের আলো",
+    poem: true,
+    text: "ভোরের আলো জানলা ছোঁয়,\nনীরব পাখি ডাকে,\nনতুন দিনের ছোট্ট স্বপ্ন\nজেগে ওঠে ফাঁকে।"
+  },
+  {
+    section: "কবিতা",
+    title: "নদীর পাড়ে",
+    poem: true,
+    text: "নদীর জলে আকাশ নামে,\nবাতাস দোলে ধীরে,\nকত কথা ভেসে আসে\nনীরব নদীর তীরে।"
+  },
+  {
+    section: "কবিতা",
+    title: "কলম",
+    poem: true,
+    text: "একটি কলম, একটি খাতা,\nকত না মনের কথা,\nশব্দ হয়ে ফুটে ওঠে\nজীবন জোড়া গাথা।"
+  },
+  {
+    id: "articles",
+    section: "প্রবন্ধ",
+    title: "আমাদের পাড়ার পাঠাগার",
+    text: "একটি পাড়ার পাঠাগার শুধু বই রাখার জায়গা নয়। সেখানে গড়ে উঠতে পারে পাঠচক্র, ছোটদের গল্পপাঠ এবং স্থানীয় মানুষের সাংস্কৃতিক মিলন।"
+  },
+  {
+    section: "অন্যান্য বিষয়",
+    title: "সবুজের সঙ্গে পরিচয়",
+    text: "বাড়ির ছোট্ট বারান্দায় কয়েকটি গাছও আমাদের দৈনন্দিন জীবনে প্রকৃতির ছোঁয়া এনে দিতে পারে। গাছের পরিচর্যার মধ্য দিয়ে ছোটদের মধ্যে দায়িত্ববোধ গড়ে ওঠে।"
+  },
+  {
+    id: "back",
+    back: true,
+    section: "শেষ প্রচ্ছদ",
+    title: "স্বাক্ষরযুক্ত পাণ্ডুলিপি"
+  }
+];
 
-<main class="container">
-  <h2 class="section-title">আমাদের বিভাগ</h2>
-  <div class="grid">
-    <div class="card" id="story">
-      <h3>গল্প</h3>
-      <p>জীবনের নানা অনুভূতি ও কল্পনার গল্প।</p>
-    </div>
-    <div class="card" id="poem">
-      <h3>কবিতা</h3>
-      <p>কবির কলমে অনুভবের শব্দমালা।</p>
-    </div>
-    <div class="card" id="article">
-      <h3>প্রবন্ধ ও অন্যান্য</h3>
-      <p>জ্ঞান, অভিজ্ঞতা ও ভাবনার প্রকাশ।</p>
-    </div>
-  </div>
+const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const root = document.getElementById("magazine");
 
-  <section id="contact">
-    <h2 class="section-title">লেখা পাঠানোর ঠিকানা</h2>
-    <div class="card">
-      <p>আপনার মৌলিক লেখা পাঠান আমাদের ইমেলে।</p>
-      <p><strong>Email:</strong>
-      krmk.digital.platform@gmail.com</p>
-      <p>লেখার সঙ্গে নিজের স্বাক্ষরযুক্ত পাণ্ডুলিপির পরিষ্কার ছবি পাঠাবেন।</p>
-    </div>
-  </section>
-</main>
+pages.forEach((p, i) => {
+  const page = document.createElement("section");
+  page.className = "page" + (p.cover ? " cover" : "");
+  page.id = p.id || "page-" + (i + 1);
 
-<footer>
-  <h3>কলমিকা</h3>
-  <p>খড়দহ রহড়ার মনের কথা</p>
-  <p>© 2026 Kolomika Bengali Digital Magazine</p>
-</footer>
+  if (p.cover) {
+    page.innerHTML = p.html;
+  } else {
+    page.innerHTML = `
+      <header class="page-head">
+        <strong>কলমিকা</strong>
+        <img src="${logo}" alt="কলমিকা">
+      </header>
+      <div class="article">
+        <div class="kicker">${p.section}</div>
+        <h2>${p.title}</h2>
+        ${p.back ? `
+          <div class="collage">
+            <div>DEMO SAMPLE 01</div>
+            <div>DEMO SAMPLE 02</div>
+            <div>DEMO SAMPLE 03</div>
+            <div>DEMO SAMPLE 04</div>
+          </div>
+          <p>আপনার মৌলিক লেখা পাঠান।</p>
+          <p>নিজের স্বাক্ষরযুক্ত পাণ্ডুলিপির পরিষ্কার ছবি এবং মৌলিকত্ব ও প্রকাশের অনুমতি সংযুক্ত করুন।</p>
+          <p><a href="mailto:${email}">${email}</a></p>
+          <p>কলমিকা — মনের কথা, কলমের ভাষায়।</p>
+        ` : `
+          <p class="${p.poem ? "poem" : ""}">${p.text}</p>
+          <p class="kicker">ডেমো নমুনা লেখা</p>
+        `}
+      </div>`;
+  }
 
+  const footer = document.createElement("footer");
+  footer.className = "page-foot";
+  footer.innerHTML = `<span>${publisher}</span><span>${bn(i + 1)}</span>`;
+  page.appendChild(footer);
+  root.appendChild(page);
+});
+</script>
 </body>
 </html>
