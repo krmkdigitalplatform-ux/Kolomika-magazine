@@ -282,12 +282,13 @@ pages.forEach((p, i) => {
         <div class="kicker">${p.section}</div>
         <h2>${p.title}</h2>
         ${p.back ? `
-          <div class="collage">
-            <div>DEMO SAMPLE 01</div>
-            <div>DEMO SAMPLE 02</div>
-            <div>DEMO SAMPLE 03</div>
-            <div>DEMO SAMPLE 04</div>
-          </div>
+          <div class="collage" style="display:block; border:0; padding:0;">
+  <img
+    src="demo-collage.svg"
+    alt="কলমিকার চারটি নমুনা পাণ্ডলিপির কোলাজ"
+    style="display:block; width:100%; height:auto; border-radius:8px;"
+  >
+</div>
           <p>আপনার মৌলিক লেখা পাঠান।</p>
           <p>নিজের স্বাক্ষরযুক্ত পাণ্ডলিপির পরিষ্কার ছবি এবং মৌলিকত্ব ও প্রকাশের অনুমতি সংযুক্ত করুন।</p>
           <p><a href="mailto:${email}">${email}</a></p>
