@@ -226,9 +226,24 @@ a { color: var(--navy); }
     break-after: auto;
     page-break-after: auto;
   }
-  .page-head, .page-foot, .article h2, .submission-slot {
+  .page-head, .page-foot, .article h2, .submission-slot,
+  .document-slot, .reserved-page, .back-cover, .privacy-note {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+  .document-collage {
+    gap: 6mm;
+    margin: 8mm 0;
+  }
+  .document-slot {
+    min-height: 42mm;
+    padding: 5mm;
+  }
+  .document-slot:first-child {
+    min-height: 50mm;
+  }
+  .privacy-note {
+    font-size: 10pt;
   }
   .article p {
     orphans: 3;
