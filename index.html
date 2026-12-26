@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>কলমিকা — দৈনিক বৈদ্যুতিন দেয়াল পত্রিকা</title>
+<title>কলমিকা — সাপ্তাহিক বৈদ্যুতিন দেওয়াল পত্রিকা</title>
 <style>
 * { box-sizing: border-box; }
 :root {
@@ -142,6 +142,20 @@ h2 {
   background: #eee5d5;
   border: 1px dashed var(--gold);
 }
+.submission-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 22px 0;
+}
+.submission-slot {
+  min-height: 105px;
+  padding: 16px;
+  background: #f4eee2;
+  border: 1px dashed var(--gold);
+  border-radius: 6px;
+}
+.submission-slot p { margin: 6px 0 0; font-size: 16px; }
 a { color: var(--navy); }
 @media(max-width: 600px) {
   .page { padding: 24px 20px 70px; margin: 12px 6px; min-height: 650px; }
@@ -177,8 +191,8 @@ a { color: var(--navy); }
 <main id="magazine"></main>
 <script>
 const logo =  "Kalomika%20logo.png";;
-const issue = "ডেমো সংখ্যা";
-const date = "প্রকাশের তারিখ নির্ধারিত হয়নি";
+const issue = "প্রথম সংখ্যা";
+const date = "প্রকাশের তারিখ: ২ জানুয়ারি ২০২৭ · প্রতি শনিবার";
 const publisher = "খড়দহ রহড়ার মনের কথা";
 const email = "krmk.digital.platform@gmail.com";
 
@@ -190,7 +204,7 @@ const pages = [
       <img class="cover-logo" src="${logo}" alt="কলমিকা মূল লোগো">
       <div class="cover-art">
         <div>${issue}</div>
-        <h2>সাহিত্য ও সৃজনের আঙিনা</h2>
+        <h2>সাপ্তাহিক বৈদ্যুতিন দেওয়াল পত্রিকা</h2>
         <p>${date}</p>
       </div>
       <div class="contents" id="contents">
@@ -258,7 +272,7 @@ const pages = [
     id: "back",
     back: true,
     section: "শেষ প্রচ্ছদ",
-    title: "স্বাক্ষরযুক্ত পাণ্ডলিপি"
+    title: "স্বাক্ষরযুক্ত পাণ্ডুলিপি"
   }
 ];
 
@@ -282,20 +296,17 @@ pages.forEach((p, i) => {
         <div class="kicker">${p.section}</div>
         <h2>${p.title}</h2>
         ${p.back ? `
-          <div class="collage" style="display:block; border:0; padding:0;">
-  <img
-    src="demo-collage.svg"
-    alt="কলমিকার চারটি নমুনা পাণ্ডলিপির কোলাজ"
-    style="display:block; width:100%; height:auto; border-radius:8px;"
-  >
-</div>
-          <p>আপনার মৌলিক লেখা পাঠান।</p>
-          <p>নিজের স্বাক্ষরযুক্ত পাণ্ডলিপির পরিষ্কার ছবি এবং মৌলিকত্ব ও প্রকাশের অনুমতি সংযুক্ত করুন।</p>
+          <div class="submission-grid">
+            <div class="submission-slot"><strong>১. মূল পাণ্ডুলিপি</strong><p>লেখকের পাঠানো সম্পূর্ণ ও অপরিবর্তিত মূল লেখা / পাণ্ডুলিপির ছবি এখানে দেখানো হবে।</p></div>
+            <div class="submission-slot"><strong>২. লেখকের স্বাক্ষর</strong><p>লেখকের স্বাক্ষরযুক্ত পাণ্ডুলিপির পরিষ্কার ছবি এখানে সংযুক্ত হবে।</p></div>
+            <div class="submission-slot"><strong>৩. সম্মতি ও অনুমতি</strong><p>মৌলিকত্বের ঘোষণা এবং প্রকাশের লিখিত অনুমতির ছবি এখানে দেখানো হবে।</p></div>
+          </div>
+          <p>আপনার মৌলিক লেখা পাঠান। প্রকাশের আগে মূল পাণ্ডুলিপি, লেখকের স্বাক্ষর এবং প্রকাশের অনুমতি যাচাই করা হবে।</p>
           <p><a href="mailto:${email}">${email}</a></p>
           <p>কলমিকা — মনের ভাষা, কলমে আঁকা।</p>
         ` : `
           <p class="${p.poem ? "poem" : ""}">${p.text}</p>
-          <p class="kicker">ডেমো নমুনা লেখা</p>
+          <p class="kicker">নমুনা লেখা — প্রকৃত লেখকের লেখা দিয়ে প্রতিস্থাপনযোগ্য</p>
         `}
       </div>`;
   }
