@@ -129,6 +129,16 @@ h2 {
 .article {
   font-size: 20px;
   margin-top: 35px;
+  padding-bottom: 12px;
+}
+.article p {
+  margin: 0 0 18px;
+  text-align: justify;
+}
+.article .kicker {
+  margin-top: 24px;
+  font-size: 15px;
+  text-align: left;
 }
 .poem {
   white-space: pre-line;
@@ -234,7 +244,22 @@ const pages = [
   {
     "id": "cover",
     "cover": true,
-    "html": ""
+    "html": `
+      <img class="cover-logo" src="${logo}" alt="কলমিকা মূল লোগো">
+      <div class="cover-art">
+        <div>${issue}</div>
+        <h2>সাপ্তাহিক বৈদ্যুতিন দেওয়াল পত্রিকা</h2>
+        <p>${date}</p>
+        <p>কলমিকা — মনের ভাষা, কলমে আঁকা।</p>
+      </div>
+      <div class="contents" id="contents">
+        <strong>এই সংখ্যায়</strong>
+        <a href="#editorial">০২ — সম্পাদকীয়</a>
+        <a href="#story">০৩–০৫ — ছোটগল্প: বৃষ্টির পরের গন্ধ</a>
+        <a href="#poetry">০৬–০৮ — কবিতা</a>
+        <a href="#articles">০৯–১০ — প্রবন্ধ ও ছোট নিবন্ধ</a>
+        <a href="#back">১১ — শেষ প্রচ্ছদ</a>
+      </div>`
   },
   {
     "id": "editorial",
