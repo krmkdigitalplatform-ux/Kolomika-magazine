@@ -275,7 +275,7 @@ const date = "প্রকাশের তারিখ: ২ জানুয়া�
 const publisher = "খড়দহ রহড়ার মনের কথা";
 const email = "krmk.digital.platform@gmail.com";
 const share = document.getElementById("facebook-share");
-if (share) share.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(window.location.href);
+if (share) share.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(window.location.href.split("#")[0]);
 
 const pages = [
   {
