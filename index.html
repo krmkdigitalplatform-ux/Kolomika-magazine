@@ -185,6 +185,7 @@ h2 {
 }
 .submission-slot p { margin: 6px 0 0; font-size: 16px; }
 a { color: var(--navy); }
+.document-collage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}.document-slot{min-height:190px;padding:18px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#f4eee2;border:1px dashed var(--gold);border-radius:6px}.document-slot:first-child{grid-column:1/-1;min-height:230px}.document-slot p{margin:8px 0;font-size:16px}.document-slot span,.reserved-page span{color:#806b4b;font-size:14px}.privacy-note{font-size:15px;background:#f1e8d7;padding:12px 16px;border-left:4px solid var(--gold)}.reserved-page{min-height:470px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;border:1px dashed #c9b48f;background:#f8f3e9}.reserved-page p{max-width:520px}.back-cover{text-align:center;padding:55px 12px}.back-cover h2{font-size:38px}
 .page-nav {
   display: flex;
   justify-content: space-between;
@@ -201,6 +202,8 @@ a { color: var(--navy); }
   .toolbar { position: static; }
   .toolbar a, .toolbar button { padding: 7px 10px; font-size: 14px; }
   .page-nav { font-size: 14px; }
+  .document-collage { grid-template-columns: 1fr; }
+  .document-slot:first-child { grid-column: auto; }
   .page { padding: 24px 20px 22px; margin: 12px 6px; min-height: 650px; }
   .article { font-size: 18px; }
   .page-head img { width: 50px; }
@@ -242,6 +245,7 @@ a { color: var(--navy); }
   <a href="#story">গল্প</a>
   <a href="#poetry">কবিতা</a>
   <a href="#articles">প্রবন্ধ</a>
+  <a href="#author-documents">নথির পৃষ্ঠা</a>
   <a href="LEKHA-JOMA.html">লেখা জমার নিয়ম</a>
   <a href="EDITORIAL-POLICY.html">সম্পাদকীয় নীতি</a>
   <a href="mailto:krmk.digital.platform@gmail.com?subject=%E0%A6%95%E0%A6%B2%E0%A6%AE%E0%A6%BF%E0%A6%95%E0%A6%BE%20%E2%80%94%20%E0%A6%B2%E0%A7%87%E0%A6%96%E0%A6%BE%20%E0%A6%9C%E0%A6%AE%E0%A6%BE">লেখা পাঠান</a>
@@ -276,7 +280,9 @@ const pages = [
         <a href="#story">০৩–০৫ — ছোটগল্প: বৃষ্টির পরের গন্ধ</a>
         <a href="#poetry">০৬–০৮ — কবিতা</a>
         <a href="#articles">০৯–১০ — প্রবন্ধ ও ছোট নিবন্ধ</a>
-        <a href="#back">১১ — শেষ প্রচ্ছদ</a>
+        <a href="#reserved-11">১১–১৮ — লেখকদের জন্য সংরক্ষিত পৃষ্ঠা</a>
+        <a href="#author-documents">১৯ — মূল পাণ্ডুলিপি, স্বাক্ষর ও অনুমতি</a>
+        <a href="#back">২০ — শেষ প্রচ্ছদ</a>
       </div>`
   },
   {
@@ -388,10 +394,66 @@ const pages = [
     "note": "নমুনা নিবন্ধ — প্রকৃত লেখকের অনুমোদিত লেখা দিয়ে প্রতিস্থাপনযোগ্য"
   },
   {
+      {
+    "id": "reserved-11",
+    "section": "লেখকের লেখা · সংরক্ষিত পৃষ্ঠা 11",
+    "title": "নতুন লেখার অপেক্ষায়",
+    "reserved": true
+  },
+  {
+    "id": "reserved-12",
+    "section": "লেখকের লেখা · সংরক্ষিত পৃষ্ঠা 12",
+    "title": "নতুন লেখার অপেক্ষায়",
+    "reserved": true
+  },
+  {
+    "id": "reserved-13",
+    "section": "লেখকের লেখা · সংরক্ষিত পৃষ্ঠা 13",
+    "title": "নতুন লেখার অপেক্ষায়",
+    "reserved": true
+  },
+  {
+    "id": "reserved-14",
+    "section": "লেখকের লেখা · সংরক্ষিত পৃষ্ঠা 14",
+    "title": "নতুন লেখার অপেক্ষায়",
+    "reserved": true
+  },
+  {
+    "id": "reserved-15",
+    "section": "লেখকের লেখা · সংরক্ষিত পৃষ্ঠা 15",
+    "title": "নতুন লেখার অপেক্ষায়",
+    "reserved": true
+  },
+  {
+    "id": "reserved-16",
+    "section": "লেখকের লেখা · সংরক্ষিত পৃষ্ঠা 16",
+    "title": "নতুন লেখার অপেক্ষায়",
+    "reserved": true
+  },
+  {
+    "id": "reserved-17",
+    "section": "লেখকের লেখা · সংরক্ষিত পৃষ্ঠা 17",
+    "title": "নতুন লেখার অপেক্ষায়",
+    "reserved": true
+  },
+  {
+    "id": "reserved-18",
+    "section": "লেখকের লেখা · সংরক্ষিত পৃষ্ঠা 18",
+    "title": "নতুন লেখার অপেক্ষায়",
+    "reserved": true
+  },
+  {
+    "id": "author-documents",
+    "section": "লেখকের মূল নথি ও অনুমতি",
+    "title": "পাণ্ডুলিপি, স্বাক্ষর ও সম্মতির কোলাজ",
+    "documents": true
+  },
+  {
     "id": "back",
     "back": true,
     "section": "শেষ প্রচ্ছদ",
-    "title": "স্বাক্ষরযুক্ত পাণ্ডুলিপি"
+    "title": "কলমিকা — মনের ভাষা, কলমে আঁকা।"
+  }
   }
 ]
 
@@ -414,19 +476,7 @@ pages.forEach((p, i) => {
       <div class="article">
         <div class="kicker">${p.section}</div>
         <h2>${p.title}</h2>
-        ${p.back ? `
-          <div class="submission-grid">
-            <div class="submission-slot"><strong>১. মূল পাণ্ডুলিপি</strong><p>লেখকের পাঠানো সম্পূর্ণ ও অপরিবর্তিত মূল লেখা / পাণ্ডুলিপির ছবি এখানে দেখানো হবে।</p></div>
-            <div class="submission-slot"><strong>২. লেখকের স্বাক্ষর</strong><p>লেখকের স্বাক্ষরযুক্ত কপির ছবি—শুধু লেখকের স্পষ্ট প্রকাশ-সম্মতি থাকলে; ব্যক্তিগত তথ্য ঢেকে দেখানো হবে।</p></div>
-            <div class="submission-slot"><strong>৩. সম্মতি ও অনুমতি</strong><p>প্রকাশের অনুমতির প্রমাণ—ব্যক্তিগত তথ্য গোপন রেখে এবং লেখকের আলাদা সম্মতি থাকলে তবেই দেখানো হবে।</p></div>
-          </div>
-          <p>আপনার মৌলিক লেখা পাঠান। প্রকাশের আগে মূল পাণ্ডুলিপি, স্বাক্ষর ও অনুমতি সম্পাদকীয়ভাবে যাচাই করা হবে। ব্যক্তিগত নথি জনসমক্ষে দেখানো হবে কেবল লেখকের আলাদা সম্মতি থাকলে।</p>
-          <p><a href="mailto:${email}">${email}</a></p>
-          <p>কলমিকা — মনের ভাষা, কলমে আঁকা।</p>
-        ` : `
-          ${p.paragraphs ? p.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join("") : `<p class="${p.poem ? "poem" : ""}">${p.text}</p>`}
-          <p class="kicker">${p.note || "নমুনা লেখা — প্রকৃত লেখকের লেখা দিয়ে প্রতিস্থাপনযোগ্য"}</p>
-        `}
+        ${p.documents ? `<p>এই পাতাটি লেখকের পাঠানো প্রকৃত নথির জন্য নির্দিষ্ট। অনুমতি যাচাই ও ব্যক্তিগত তথ্য আড়াল করার পরেই ছবি বসানো হবে।</p><div class="document-collage"><div class="document-slot"><strong>১. মূল পাণ্ডুলিপি</strong><p>লেখকের পাঠানো মূল raw content file / পাণ্ডুলিপির নির্বাচিত পৃষ্ঠা এখানে অপরিবর্তিতভাবে দেখানো হবে।</p><span>মূল ফাইল পাওয়ার অপেক্ষায়</span></div><div class="document-slot"><strong>২. লেখকের স্বাক্ষর</strong><p>লেখকের স্বাক্ষরযুক্ত পাতার ছবি এখানে বসবে।</p><span>স্বাক্ষরিত কপি পাওয়ার অপেক্ষায়</span></div><div class="document-slot"><strong>৩. সম্মতি ও প্রকাশ-অনুমতি</strong><p>লেখকের অনুমতিপত্র / সম্মতির কোলাজ এখানে বসবে।</p><span>অনুমতিপত্র পাওয়ার অপেক্ষায়</span></div></div><p class="privacy-note">প্রতিটি নথি প্রকাশের আগে লেখকের আলাদা স্পষ্ট সম্মতি নিতে হবে। ফোন, ঠিকানা, ব্যক্তিগত ইমেল, পরিচয়পত্র নম্বর বা তৃতীয় ব্যক্তির তথ্য প্রকাশ করা হবে না। সম্মতি না থাকলে নথি শুধু সম্পাদকীয় যাচাইয়ের জন্য সংরক্ষিত থাকবে।</p>` : p.reserved ? `<div class="reserved-page"><p>এই পৃষ্ঠাটি লেখকের মৌলিক লেখা ও সম্পাদকের অনুমোদিত কনটেন্টের জন্য সংরক্ষিত।</p><p>প্রকৃত লেখা, লেখকের নাম এবং প্রকাশের অনুমতি পাওয়া গেলে এখানে যুক্ত করা হবে।</p><span>লেখা পাওয়ার অপেক্ষায়</span></div>` : p.back ? `<div class="back-cover"><img class="cover-logo" src="${logo}" alt="কলমিকা মূল লোগো"><h2>কলমিকা</h2><p>মনের ভাষা, কলমে আঁকা।</p><p>সাপ্তাহিক বৈদ্যুতিন দেওয়াল পত্রিকা</p><p>প্রতি শনিবার</p><p><a href="mailto:${email}">${email}</a></p><p>প্রকাশক: ${publisher}</p></div>` : `${p.paragraphs ? p.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join("") : `<p class="${p.poem ? "poem" : ""}">${p.text}</p>`}<p class="kicker">${p.note || "নমুনা লেখা — প্রকৃত লেখকের লেখা দিয়ে প্রতিস্থাপনযোগ্য"}</p>`}}
       </div>`;
   }
 
